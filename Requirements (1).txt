@@ -1,0 +1,8 @@
+google-genai
+openpyxl
+pydantic
+PyMuPDF
+python-docx
+fastapi
+uvicorn
+python-multipart

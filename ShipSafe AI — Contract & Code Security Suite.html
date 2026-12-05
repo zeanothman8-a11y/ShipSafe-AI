@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShipSafe AI — Contract & Code Security Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>SHIPSAFE AI</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-ghost" onclick="toggleLang()" id="langBtn">English</button>
+        <div class="status-pill" id="connStatus">● وضع المعاينة التنفيذية</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="badge" id="heroBadge">درع المستقلين والوكالات: تدقيق العقود وأمان الكود قبل الإطلاق</div>
+      <h1 id="heroTitle">وقّع عقودك بثقة، وأطلق مشاريعك البرمجية بأمان تام</h1>
+      <p id="heroDesc">
+        منظومة مزدوجة تحميك قبل البرمجة عبر كشف فخاخ العقود والملكية الفكرية وإخفاء البيانات الحساسة (PII)، وتحميك قبل التسليم عبر فحص الكود لاكتشاف مفاتيح API المسربة وثغرات قواعد البيانات وتوليد شهادة تسليم احترافية للعميل.
+      </p>
+    </div>
+
+    <!-- Shared Backend & Engine Settings -->
+    <div class="panel">
+      <div class="panel-title">
+        <span id="connTitle">⚙️ إعدادات المحرك، مفتاح Gemini API (BYOK)، والاختصاص القانوني</span>
+        <span style="color: var(--muted); font-size: 0.76rem;" id="connHint">تُطبق على جميع الأدوات أدناه</span>
+      </div>
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div>
+          <label for="apiKeyInput" id="keyLabel">مفتاح Gemini API (BYOK — مجاني)</label>
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+        </div>
+        <div>
+          <label for="jurisdiction" id="jurLabel">النظام القانوني / الاختصاص القضائي</label>
+          <select id="jurisdiction">
+            <option value="General International Commercial Law">القانون التجاري الدولي العام</option>
+            <option value="Common Law / UK / US">القانون العام (بريطانيا / أمريكا)</option>
+            <option value="UAE Law">قانون دولة الإمارات العربية المتحدة</option>
+            <option value="Saudi Arabian Law (KSA)">النظام التجاري السعودي</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab('audit', this)" id="tabAuditBtn">🛡️ 1. درع العقود والملكية</button>
+      <button class="tab-btn" onclick="switchTab('code', this)" id="tabCodeBtn">🔐 2. فحص أمان الكود</button>
+      <button class="tab-btn" onclick="switchTab('compare', this)" id="tabCompareBtn">⚖️ 3. مقارنة نسختين</button>
+      <button class="tab-btn" onclick="switchTab('ask', this)" id="tabAskBtn">💬 4. اسأل العقد</button>
+      <button class="tab-btn" onclick="switchTab('timeline', this)" id="tabTimelineBtn">📈 5. تتبع التفاوض</button>
+    </div>
+
+    <!-- ==================== TAB 1: CONTRACT & IP GUARD ==================== -->
+    <div id="tab-audit" class="tab-section active">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="uploadTitle">📄 رفع عقد العميل (PDF)</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="fileLabel">لم يتم اختيار ملف</span>
+          </div>
+          <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
+            <div style="font-size: 1.1rem; margin-bottom: 4px;" id="dropText">⬆️ اسحب ملف PDF هنا أو انقر للاختيار</div>
+            <div style="color: var(--muted); font-size: 0.76rem;" id="dropSub">يدعم العقود النصية والممسوحة ضوئياً (OCR)</div>
+            <input type="file" id="pdfInput" accept=".pdf" style="display:none" onchange="onAuditFileChange(event)" />
+          </div>
+
+          <label for="dealBreakers" id="dbLabel">الخطوط الحمراء غير القابلة للتفاوض (Deal-Breakers)</label>
+          <textarea id="dealBreakers" placeholder="مثال: نقل ملكية الأدوات المسبقة، تعديلات مجانية للأبد، مسؤولية غير محدودة"></textarea>
+
+          <label for="playbook" id="pbLabel">سياسة التسعير والملكية الخاصة بك (Playbook)</label>
+          <textarea id="playbook" placeholder="مثال: الاحتفاظ بملكية المكتبات الجاهزة؛ الدفع على دفعات واضحة خلال 14 يوماً"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span id="advTitle">🔒 قواعد إضافية وإخفاء البيانات الحساسة (Local PII Masking)</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="docMetaBadge">Doc: Contract</span>
+          </div>
+
+          <label for="customRules" id="crLabel">قواعد فحص مخصصة</label>
+          <textarea id="customRules" placeholder="مثال: التحقق من وجود بند القوة القاهرة وحد أقصى لجولات التعديل"></textarea>
+
+          <label class="check-row">
+            <input type="checkbox" id="piiToggle" checked />
+            <span id="piiLabel">إخفاء الإيميلات والهواتف والحسابات محلياً قبل الإرسال للذكاء الاصطناعي (PII)</span>
+          </label>
+
+          <label for="customPii" id="customPiiLabel">أسماء عملاء أو أسعار سرية لإخفائها محلياً (مفصولة بفاصلة)</label>
+          <input type="text" id="customPii" placeholder="مثال: شركة الأفق، أحمد المنصور، IBAN-9921" />
+
+          <div class="btn-row" style="margin-top: 8px;">
+            <button class="btn-primary" onclick="runAudit()" id="runBtn">⚡ بدء فحص العقد</button>
+            <button class="btn-ghost" onclick="loadSampleAudit()" id="sampleBtn">معاينة تقرير كامل</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="alertBox" class="alert-banner">
+        🛑 تنبيه Deal-Breaker: تم رصد انتهاك لبند غير قابل للتفاوض يتطلب تعديلاً إلزامياً قبل التوقيع.
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" id="kScore">مؤشر المخاطر</div>
+          <div class="v danger-text" id="mScore">88 / 100</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kBreakers">الخطوط الحمراء</div>
+          <div class="v danger-text" id="mBreakers">1</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kExposure">التعرض المالي التقديري</div>
+          <div class="v warn-text" id="mExposure">$240,000</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kType">نوع المستند / الصفحات</div>
+          <div class="v ok-text" id="mType">Contract • 8p</div>
+        </div>
+      </div>
+
+      <!-- Export Bar -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="exportTitle">📥 تصدير التقارير الاحترافية الجاهزة (DOCX / Redline / XLSX)</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="statusMsg">عرض نموذجي جاهز</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-export" onclick="exportReport('word')" id="expWordBtn">📄 تحميل تقرير Word (.docx)</button>
+          <button class="btn-export" onclick="exportReport('redline')" id="expRedlineBtn">✍️ تحميل مذكرة التعديل المضاد Redline (.docx)</button>
+          <button class="btn-export" onclick="exportReport('excel')" id="expExcelBtn">📊 تحميل جدول المخاطر (.xlsx)</button>
+        </div>
+      </div>
+
+      <!-- Executive Summary & Missing Protections -->
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title"><span id="sumTitle">📋 الملخص التنفيذي</span></div>
+          <div id="summaryBox" class="summary-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span id="missTitle">🛡️ البنود الوقائية الناقصة</span></div>
+          <ul id="missingList" class="clean-list"></ul>
+        </div>
+      </div>
+
+      <!-- Detected Risks -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="findingsTitle">🚨 المخاطر المكتشفة والصياغات البديلة</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="filterRisks('ALL')" id="fAll">الكل</button>
+            <button class="btn-mini" onclick="filterRisks('DEAL_BREAKER')" id="fDb">خطوط حمراء</button>
+            <button class="btn-mini" onclick="filterRisks('High')" id="fHigh">مرتفعة</button>
+            <button class="btn-mini" onclick="filterRisks('Medium')" id="fMed">متوسطة</button>
+          </div>
+        </div>
+        <div id="findingsList"></div>
+      </div>
+
+      <!-- Negotiation Email Draft -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="emailTitle">✉️ مسودة بريد التفاوض الدبلوماسي</span>
+          <button class="btn-mini" onclick="copyEmailDraft()" id="copyEmailBtn">نسخ البريد</button>
+        </div>
+        <div id="emailDraftBox" class="summary-box"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: CODE & SECURITY AUDIT ==================== -->
+    <div id="tab-code" class="tab-section">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="codeUploadTitle">📦 رفع مجلد المشروع (.zip) أو رابط GitHub</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="codeFileLabel">لم يتم اختيار أرشيف</span>
+          </div>
+          <div class="dropzone" onclick="document.getElementById('codeZipInput').click()">
+            <div style="font-size: 1.1rem; margin-bottom: 4px;" id="codeDropText">⬆️ اسحب ملف .zip هنا أو انقر للاختيار</div>
+            <div style="color: var(--muted); font-size: 0.76rem;" id="codeDropSub">فحص محلي فوري لمفاتيح API وملفات .env وثغرات Supabase RLS</div>
+            <input type="file" id="codeZipInput" accept=".zip" style="display:none" onchange="onCodeZipChange(event)" />
+          </div>
+
+          <label for="githubUrlInput" id="ghUrlLbl">أو رابط مستودع GitHub (عام / خاص)</label>
+          <input type="text" id="githubUrlInput" placeholder="https://github.com/username/project-repo" />
+
+          <label for="githubTokenInput" id="ghTokenLbl">رمز GitHub Token (اختياري للمستودعات الخاصة فقط)</label>
+          <input type="password" id="githubTokenInput" placeholder="ghp_..." />
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span id="codeCfgTitle">🛡️ إعدادات شهادة التسليم للعميل</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="codeStatusMsg">معاينة نموذجية جاهزة</span>
+          </div>
+
+          <label for="agencyNameInput" id="agencyNameLbl">اسمك أو اسم وكالتك (يظهر في شهادة التسليم DOCX)</label>
+          <input type="text" id="agencyNameInput" placeholder="مثال: Studio Dev / Ahmed Labs" />
+
+          <div class="summary-box" id="codePrivacyNote" style="margin-top: 4px;">
+            🔒 يتم فحص الأسرار محلياً وإخفاء قيم المفاتيح الحقيقية تلقائياً قبل إرسال البنية للتحليل الذكي.
+          </div>
+
+          <div class="btn-row" style="margin-top: 8px;">
+            <button class="btn-primary" onclick="runCodeAudit()" id="runCodeBtn">⚡ فحص أمان الكود الآن</button>
+            <button class="btn-ghost" onclick="loadSampleCodeAudit()" id="sampleCodeBtn">معاينة تقرير فحص كود</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" id="kCodeScore">درجة أمان الكود</div>
+          <div class="v warn-text" id="mCodeScore">64 / 100</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kCodeReady">جاهزية التسليم</div>
+          <div class="v danger-text" id="mCodeReady" style="font-size:1.05rem;">يوجد عوائق حرجة</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kCodeSecrets">أسرار / ملفات .env</div>
+          <div class="v danger-text" id="mCodeSecrets">2</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kCodeFiles">الملفات المفحوصة</div>
+          <div class="v ok-text" id="mCodeFiles">24</div>
+        </div>
+      </div>
+
+      <!-- Code Export Bar -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="codeExportTitle">📜 شهادة تسليم العميل الاحترافية (Client Handover Report)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-export" onclick="exportCodeHandover()" id="expCodeWordBtn">📄 تحميل شهادة تسليم العميل (.docx)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title"><span id="codeSumTitle">📋 ملخص أمان المشروع</span></div>
+          <div id="codeSummaryBox" class="summary-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span id="codeCheckTitle">✅ قائمة التحقق قبل التسليم</span></div>
+          <ul id="codeChecklist" class="clean-list"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="codeVulnsTitle">🚨 الثغرات المكتشفة + أوامر الإصلاح الفورية لـ Cursor / Claude</span></div>
+        <div id="codeVulnsList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: COMPARE ==================== -->
+    <div id="tab-compare" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="compPanelTitle">⚖️ مقارنة العقد الأصلي مع النسخة المعدلة وكشف الفخاخ المخفية</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="compStatus">جاهز للمقارنة</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label id="origLbl">1. العقد الأصلي (PDF)</label>
+            <input type="file" id="origPdfInput" accept=".pdf" />
+          </div>
+          <div>
+            <label id="revLbl">2. العقد المعدّل (PDF)</label>
+            <input type="file" id="revPdfInput" accept=".pdf" />
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="quickDiffToggle" checked />
+          <span id="quickDiffLbl">تفعيل الفحص المسبق للأسطر المعدّلة (Diff Pre-Scan)</span>
+        </label>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runCompare()" id="runCompareBtn">⚖️ مقارنة النسختين الآن</button>
+          <button class="btn-ghost" onclick="loadSampleCompare()" id="sampleCompBtn">معاينة نتيجة مقارنة</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" id="kImpScore">نسبة التحسن والأمان</div>
+          <div class="v ok-text" id="mImpScore">76 / 100</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kVerdict">التوصية القانونية النهائية</div>
+          <div class="v warn-text" id="mVerdict" style="font-size:1.05rem;">يتطلب تفاوضاً إضافياً</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="compSummaryTitle">📋 ملخص التغييرات بين النسختين</span></div>
+        <div id="compSummaryBox" class="summary-box"></div>
+        <div id="compChangesList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: ASK CONTRACT ==================== -->
+    <div id="tab-ask" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="askPanelTitle">💬 اسأل المستشار القانوني الذكي عن أي بند في العقد</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="askStatus">يدعم الاستشهاد برقم الصفحة والاقتباس</span>
+        </div>
+        <label id="askFileLbl">اختر ملف العقد (PDF)</label>
+        <input type="file" id="askPdfInput" accept=".pdf" />
+        <label id="askQuestionLbl">سؤالك حول العقد</label>
+        <textarea id="askQuestionInput" placeholder="مثال: ما هي شروط إنهاء العقد المبكر ومدة الإشعار المطلوبة؟"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runAsk()" id="runAskBtn">🔍 الحصول على الإجابة من العقد</button>
+          <button class="btn-ghost" onclick="loadSampleAsk()" id="sampleAskBtn">معاينة إجابة نموذجية</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="askAnsTitle">📌 الإجابة الموثقة برقم الصفحة</span></div>
+        <div id="askAnswerBox" class="summary-box"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: NEGOTIATION TIMELINE ==================== -->
+    <div id="tab-timeline" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="tlPanelTitle">📈 تتبع مسار جولات التفاوض المتعددة (V1 → V2 → V3...)</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="tlStatus">ارفع نسختين أو أكثر بالترتيب الزمني</span>
+        </div>
+        <label id="tlFilesLbl">اختر ملفات النسخ بالترتيب الزمني (يمكن تحديد عدة ملفات PDF معاً)</label>
+        <input type="file" id="tlPdfInput" accept=".pdf" multiple />
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runTimeline()" id="runTlBtn">📈 تحليل مسار التفاوض</button>
+          <button class="btn-ghost" onclick="loadSampleTimeline()" id="sampleTlBtn">معاينة خط زمني</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="tlVerdictTitle">🧭 الخلاصة ونصائح كسب الجولة القادمة</span></div>
+        <div id="tlSummaryBox" class="summary-box"></div>
+        <div id="tlRoundsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
