@@ -12,7 +12,7 @@ function switchTab(tabId, btnEl) {
 }
 
 // استبدل هذا الرابط برابط سيرفرك الفعلي بعد رفعه على Render أو Railway
-const DEFAULT_API_BASE_URL = "https://shipsafe-ai.onrender.com";
+const DEFAULT_API_BASE_URL = "https://ai-contract-auditor.onrender.com/";
 
 function getBaseUrl() {
   const input = document.getElementById("apiBaseUrl");
